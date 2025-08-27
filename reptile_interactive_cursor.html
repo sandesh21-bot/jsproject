@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="app.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reptile Interactive Cursor </title>
+    <style>
+      .navbar {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        background: #f5f5f5;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        padding: 20px 24px;
+        width: 220px;
+        min-height: 200px;
+        position: absolute;
+        top: 40px;
+        left: 40px;
+        z-index: 1000;
+      }
+      .navbar form {
+        margin-bottom: 16px;
+        width: 100%;
+      }
+      .navbar button {
+        width: 100%;
+        background: #007bff;
+        color: #fff;
+        border: none;
+        padding: 10px 0;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background 0.2s;
+      }
+      .navbar button:hover {
+        background: #0056b3;
+      }
+      .container {
+        margin-left: 280px;
+      }
+      .code-columns {
+        position: fixed;
+        top: 40px;
+        right: 40px;
+        display: flex;
+        flex-direction: row;
+        gap: 24px;
+        z-index: 1000;
+        /* Responsive: stack on small screens */
+        max-width: 720px;
+        width: 720px;
+        min-height: 400px;
+        max-height: 80vh;
+        overflow-x: hidden;
+      }
+      .code-block {
+        background: #f0f6ff;
+        border-radius: 14px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.09);
+        padding: 28px 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        font-family: 'Fira Mono', 'Consolas', monospace;
+        font-size: 13px;
+        color: #234;
+        overflow-y: auto;
+        overflow-x: hidden;
+        width: 340px;
+        min-height: 400px;
+        max-height: 80vh;
+      }
+      .code-block h3 {
+        margin-top: 0;
+        margin-bottom: 18px;
+        font-size: 1.2rem;
+        color: #007bff;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+      .code-block pre {
+        background: #eaf2fb;
+        border-radius: 8px;
+        padding: 12px;
+        width: 100%;
+        overflow-x: hidden;
+        margin: 0;
+        font-size: 13px;
+        color: #234;
+        white-space: pre;
+      }
+      /* Slim, semi-transparent vertical scrollbar */
+      .code-block::-webkit-scrollbar,
+      .code-block pre::-webkit-scrollbar {
+        width: 7px;
+        background: transparent;
+      }
+      .code-block::-webkit-scrollbar-thumb,
+      .code-block pre::-webkit-scrollbar-thumb {
+        background: rgba(0,0,0,0.18);
+        border-radius: 6px;
+      }
+      .code-block::-webkit-scrollbar-track,
+      .code-block pre::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      /* For Firefox */
+      .code-block {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(0,0,0,0.18) transparent;
+      }
+      .code-block pre {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(0,0,0,0.18) transparent;
+      }
+      @media (max-width: 800px) {
+        .code-columns {
+          flex-direction: column;
+          max-width: 340px;
+          width: 340px;
+          right: 20px;
+          gap: 16px;
+        }
+      }
+    </style>
+</head>
+<body data-requires-auth onload="checkSession()">
+  <div class="navbar">
+    <form action="page_designs.html" method="get">
+      <button type="submit">Page Designs</button>
+    </form>
+ 
+    <form>
+      <button
+        type="button"
+        style="background: #ffc107; color: #222; margin-top: 8px;"
+        onclick="location.reload();"
+      >
+        change length
+      </button>
+    </form>
+  </div>
+  <div class="container">
+    <script src="./script.js"></script>
+  </div>
+  <div class="code-columns">
+    <div class="code-block">
+      <h3>Js Code</h3>
+      <pre>
+var Input = {
+    keys: [],
+    mouse: {
+      left: false,
+      right: false,
+      middle: false,
+      x: 0,
+      y: 0
+    }
+  };
+  for (var i = 0; i < 230; i++) {
+    Input.keys.push(false);
+  }
+  document.addEventListener("keydown", function(event) {
+    Input.keys[event.keyCode] = true;
+  });
+  document.addEventListener("keyup", function(event) {
+    Input.keys[event.keyCode] = false;
+  });
+  document.addEventListener("mousedown", function(event) {
+    if ((event.button = 0)) {
+      Input.mouse.left = true;
+    }
+    if ((event.button = 1)) {
+      Input.mouse.middle = true;
+    }
+    if ((event.button = 2)) {
+      Input.mouse.right = true;
+    }
+  });
+  document.addEventListener("mouseup", function(event) {
+    if ((event.button = 0)) {
+      Input.mouse.left = false;
+    }
+    if ((event.button = 1)) {
+      Input.mouse.middle = false;
+    }
+    if ((event.button = 2)) {
+      Input.mouse.right = false;
+    }
+  });
+  document.addEventListener("mousemove", function(event) {
+    Input.mouse.x = event.clientX;
+    Input.mouse.y = event.clientY;
+  });
+  //Sets up canvas
+  var canvas = document.createElement("canvas");
+  document.body.appendChild(canvas);
+  canvas.width = Math.max(window.innerWidth, window.innerWidth);
+
+  //canvas.height = Math.max(window.innerWidth, window.innerWidth);
+
+  canvas.height = window.innerHeight;
+  canvas.style.position = "absolute";
+  canvas.style.left = "0px";
+  canvas.style.top = "0px";
+  document.body.style.overflow = "hidden";
+  var ctx = canvas.getContext("2d");
+  //Necessary classes
+  var segmentCount = 0;
+  class Segment {
+    constructor(parent, size, angle, range, stiffness) {
+      segmentCount++;
+      this.isSegment = true;
+      this.parent = parent; //Segment which this one is connected to
+      if (typeof parent.children == "object") {
+        parent.children.push(this);
+      }
+      this.children = []; //Segments connected to this segment
+      this.size = size; //Distance from parent
+      this.relAngle = angle; //Angle relative to parent
+      this.defAngle = angle; //Default angle relative to parent
+      this.absAngle = parent.absAngle + angle; //Angle relative to x-axis
+      this.range = range; //Difference between maximum and minimum angles
+      this.stiffness = stiffness; //How closely it conforms to default angle
+      this.updateRelative(false, true);
+    }
+    updateRelative(iter, flex) {
+      this.relAngle =
+        this.relAngle -
+        2 *
+          Math.PI *
+          Math.floor((this.relAngle - this.defAngle) / 2 / Math.PI + 1 / 2);
+      if (flex) {
+        this.relAngle = Math.min(
+          this.defAngle + this.range / 2,
+          Math.max(
+            this.defAngle - this.range / 2,
+            (this.relAngle - this.defAngle) / this.stiffness + this.defAngle
+          )
+        );
+      }
+      this.absAngle = this.parent.absAngle + this.relAngle;
+      this.x = this.parent.x + Math.cos(this.absAngle) * this.size; //Position
+      this.y = this.parent.y + Math.sin(this.absAngle) * this.size; //Position
+      if (iter) {
+        for (var i = 0; i < this.children.length; i++) {
+          this.children[i].updateRelative(iter, flex);
+        }
+      }
+    }
+    draw(iter) {
+      ctx.beginPath();
+      ctx.moveTo(this.parent.x, this.parent.y);
+      ctx.lineTo(this.x, this.y);
+      ctx.stroke();
+      if (iter) {
+        for (var i = 0; i < this.children.length; i++) {
+          this.children[i].draw(true);
+        }
+      }
+    }
+    follow(iter) {
+      var x = this.parent.x;
+      var y = this.parent.y;
+      var dist = ((this.x - x) ** 2 + (this.y - y) ** 2) ** 0.5;
+      this.x = x + this.size * (this.x - x) / dist;
+      this.y = y + this.size * (this.y - y) / dist;
+      this.absAngle = Math.atan2(this.y - y, this.x - x);
+      this.relAngle = this.absAngle - this.parent.absAngle;
+      this.updateRelative(false, true);
+      if (iter) {
+        for (var i = 0; i < this.children.length; i++) {
+          this.children[i].follow(true);
+        }
+      }
+    }
+  }
+      </pre>
+    </div>
+    <div class="code-block">
+      <h3>HTML Code</h3>
+      <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Reptile Interactive Cursor | @coding.stella&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;script  src="./script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+      </pre>
+    </div>
+  </div>
+</body>
+</html>

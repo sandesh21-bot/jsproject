@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="app.js"></script>
+  <title>Project Ideas</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #e6f2ff;
+      display: block;
+    }
+    h2 {
+      color: #0059b3;
+      margin-bottom: 20px;
+    }
+    .navbar {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      background: #f5f5f5;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      padding: 20px 24px;
+      width: 220px;
+      min-height: 200px;
+      position: absolute;
+      top: 40px;
+      left: 40px;
+    }
+    .navbar form {
+      margin-bottom: 16px;
+      width: 100%;
+    }
+    .navbar button {
+      width: 100%;
+      background: #007bff;
+      color: #fff;
+      border: none;
+      padding: 10px 0;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.2s;
+    }
+    .navbar button:hover {
+      background: #0056b3;
+    }
+    .container {
+      margin-left: 340px; /* Increased from 280px to 340px for ~0.5cm more space */
+      padding: 40px 20px;
+      max-width: 1200px;
+    }
+    .idea-box {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .idea-box:hover {
+      transform: translateX(10px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    }
+    .idea-title {
+      width: 300px;
+      flex-shrink: 0;
+    }
+    .idea-content {
+      flex: 1;
+    }
+    .idea-box h3 {
+      color: #007bff;
+      margin: 0 0 10px 0;
+    }
+    .idea-summary {
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 8px;
+      border-left: 4px solid #007bff;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .feature-list li {
+      padding-left: 24px;
+      position: relative;
+      margin-bottom: 6px;
+    }
+    .feature-list li:before {
+     content: "-";
+      color: #007bff;
+      position: absolute;
+      left: 8px;
+      font-size: 1.2em;
+      top: 0;
+    }
+  </style>
+</head>
+<body data-requires-auth onload="checkSession()">
+  <div class="navbar">
+    <form action="home.html" method="get">
+      <button type="submit">Home</button>
+    </form>
+    
+  </div>
+
+  <div class="container">
+    <h2>  Project Ideas</h2>
+
+    <!-- BEGINNER PROJECTS -->
+    <div class="idea-box"><div class="idea-title"><h3>1. AI Notes Summarizer</h3></div><div class="idea-content"><div class="idea-summary">Input long text and get concise notes. Useful for students and researchers.</div><ul class="feature-list"><li>Accepts large text input</li><li>Summarizes into key points</li><li>Can run offline with open-source models</li><li>Great for research and study</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>2. Online Quiz Platform</h3></div><div class="idea-content"><div class="idea-summary">A multiple-choice quiz app with a timer and leaderboard.</div><ul class="feature-list"><li>MCQ support</li><li>Timer-based quizzes</li><li>Leaderboard system</li><li>Expandable with categories</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>3. Portfolio Website with AI Chatbot</h3></div><div class="idea-content"><div class="idea-summary">Portfolio site with an AI chatbot that answers FAQs about you.</div><ul class="feature-list"><li>Showcases your work</li><li>AI answers FAQs</li><li>Responsive design</li><li>Boosts professional image</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>4. Weather & News Dashboard</h3></div><div class="idea-content"><div class="idea-summary">Fetches live weather + trending news via APIs.</div><ul class="feature-list"><li>Real-time weather</li><li>Live news feed</li><li>API integration practice</li><li>Responsive UI</li></ul></div></div>
+
+    <!-- INTERMEDIATE PROJECTS -->
+    <div class="idea-box"><div class="idea-title"><h3>5. AI Code Helper</h3></div><div class="idea-content"><div class="idea-summary">Paste code → AI suggests fixes and improvements.</div><ul class="feature-list"><li>Supports multiple languages</li><li>Instant AI feedback</li><li>Uses free AI coding tools</li><li>Improves debugging</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>6. Smart Grocery List App</h3></div><div class="idea-content"><div class="idea-summary">Enter recipes → auto-generated grocery lists.</div><ul class="feature-list"><li>Reduces food waste</li><li>Smart meal planning</li><li>Customizable lists</li><li>Easy to use UI</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>7. Project Task Manager with AI Insights</h3></div><div class="idea-content"><div class="idea-summary">Manage tasks + AI gives productivity tips.</div><ul class="feature-list"><li>Task management</li><li>Deadline reminders</li><li>AI productivity tips</li><li>Progress analytics</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>8. AI-powered Flashcards Generator</h3></div><div class="idea-content"><div class="idea-summary">Upload notes → AI creates flashcards.</div><ul class="feature-list"><li>Generates Q&A flashcards</li><li>Boosts learning</li><li>Simple export options</li><li>Customizable subjects</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>9. AI Resume Analyzer</h3></div><div class="idea-content"><div class="idea-summary">Upload resume + job description → AI gives match score.</div><ul class="feature-list"><li>ATS compatibility check</li><li>Keyword suggestions</li><li>Job matching score</li><li>Improvement tips</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>10. Code Search Engine</h3></div><div class="idea-content"><div class="idea-summary">Search coding problems, fetch open-source solutions.</div><ul class="feature-list"><li>Searchable codebase</li><li>Fast results</li><li>Supports multiple languages</li><li>Mini Blackbox AI</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>11. Personal Finance Tracker + AI Advisor</h3></div><div class="idea-content"><div class="idea-summary">Track expenses + AI gives saving tips.</div><ul class="feature-list"><li>Expense logging</li><li>Charts & insights</li><li>AI financial advice</li><li>Export reports</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>12. AI Blogging Platform</h3></div><div class="idea-content"><div class="idea-summary">Write blog → AI fixes grammar + SEO.</div><ul class="feature-list"><li>SEO optimization</li><li>Grammar correction</li><li>AI topic suggestions</li><li>Easy publishing</li></ul></div></div>
+
+    <!-- BEGINNER ADD-ONS -->
+    <div class="idea-box"><div class="idea-title"><h3>13. To-Do App with Categories</h3></div><div class="idea-content"><div class="idea-summary">Manage tasks with categories + reminders.</div><ul class="feature-list"><li>Task grouping</li><li>Reminders & alerts</li><li>Progress tracker</li><li>Simple UI</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>14. Recipe Finder App</h3></div><div class="idea-content"><div class="idea-summary">Enter ingredients → get recipes via API.</div><ul class="feature-list"><li>API-driven recipes</li><li>Ingredient search</li><li>Custom filters</li><li>Easy cooking steps</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>15. Expense Splitter</h3></div><div class="idea-content"><div class="idea-summary">Split bills with friends for trips or dinners.</div><ul class="feature-list"><li>Equal/custom splits</li><li>Expense logging</li><li>Bill history</li><li>Friend groups</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>16. Habit Tracker</h3></div><div class="idea-content"><div class="idea-summary">Track daily habits and build streaks.</div><ul class="feature-list"><li>Daily goals</li><li>Habit streaks</li><li>Progress charts</li><li>Motivation boosts</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>17. Digital Journal with Mood Tracker</h3></div><div class="idea-content"><div class="idea-summary">Log daily entries + moods with emojis.</div><ul class="feature-list"><li>Private journaling</li><li>Mood analysis</li><li>Emoji-based moods</li><li>Export options</li></ul></div></div>
+
+    <!-- INTERMEDIATE MORE -->
+    <div class="idea-box"><div class="idea-title"><h3>18. AI Grammar & Spell Checker</h3></div><div class="idea-content"><div class="idea-summary">Paste text → AI corrects grammar.</div><ul class="feature-list"><li>Grammar fixes</li><li>Spell checking</li><li>Rephrasing options</li><li>Runs on NLP models</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>19. Interview Q&A Prep Tool</h3></div><div class="idea-content"><div class="idea-summary">AI generates likely interview questions.</div><ul class="feature-list"><li>Role-based questions</li><li>AI-generated answers</li><li>Practice mode</li><li>Helps job prep</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>20. Custom URL Shortener</h3></div><div class="idea-content"><div class="idea-summary">Like bit.ly but with analytics.</div><ul class="feature-list"><li>Shortens links</li><li>Click analytics</li><li>Custom slugs</li><li>Fast redirect</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>21. Virtual Classroom</h3></div><div class="idea-content"><div class="idea-summary">Teachers upload slides, students chat & take notes.</div><ul class="feature-list"><li>Teacher dashboard</li><li>Student notes</li><li>Live chat</li><li>Resource sharing</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>22. Crypto Price Tracker</h3></div><div class="idea-content"><div class="idea-summary">Track crypto prices with alerts.</div><ul class="feature-list"><li>Real-time prices</li><li>Price alerts</li><li>Portfolio tracker</li><li>News updates</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>23. Movie/Book Recommendation System</h3></div><div class="idea-content"><div class="idea-summary">Recommends items based on history.</div><ul class="feature-list"><li>Personalized suggestions</li><li>Searchable library</li><li>User ratings</li><li>Cross-category recs</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>24. Travel Itinerary Planner</h3></div><div class="idea-content"><div class="idea-summary">Enter destination → AI builds itinerary.</div><ul class="feature-list"><li>Day-wise planner</li><li>Map integration</li><li>Customizable trips</li><li>Shareable itineraries</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>25. AI Resume Builder</h3></div><div class="idea-content"><div class="idea-summary">Generate resumes from user details.</div><ul class="feature-list"><li>Multiple templates</li><li>Auto formatting</li><li>ATS friendly</li><li>Export to PDF</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>26. Job Board Website</h3></div><div class="idea-content"><div class="idea-summary">Aggregates jobs from APIs into one site.</div><ul class="feature-list"><li>API job listings</li><li>Filter/search</li><li>User dashboard</li><li>Bookmark jobs</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>27. Language Learning App</h3></div><div class="idea-content"><div class="idea-summary">App with flashcards & quizzes.</div><ul class="feature-list"><li>Flashcards</li><li>Daily word challenges</li><li>Progress tracking</li><li>Multi-language support</li></ul></div></div>
+
+    <!-- ADVANCED PROJECTS -->
+    <div class="idea-box"><div class="idea-title"><h3>28. AI Chatbot for Customer Support</h3></div><div class="idea-content"><div class="idea-summary">Domain-specific chatbot for businesses.</div><ul class="feature-list"><li>24/7 customer help</li><li>Multi-language support</li><li>FAQ training</li><li>Scalable support</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>29. AI Code Reviewer</h3></div><div class="idea-content"><div class="idea-summary">Upload code → AI reviews & suggests fixes.</div><ul class="feature-list"><li>Finds bugs</li><li>Suggests optimizations</li><li>Code quality grading</li><li>Multi-language support</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>30. Stock Market Prediction Dashboard</h3></div><div class="idea-content"><div class="idea-summary">Predicts trends + charts.</div><ul class="feature-list"><li>Stock data visualization</li><li>ML model predictions</li><li>Portfolio monitoring</li><li>News impact tracking</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>31. AI Video Summarizer</h3></div><div class="idea-content"><div class="idea-summary">Summarizes YouTube/video content.</div><ul class="feature-list"><li>Extracts key points</li><li>Works with links</li><li>Download summaries</li><li>Great for lectures</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>32. Smart Healthcare Assistant</h3></div><div class="idea-content"><div class="idea-summary">Enter symptoms → AI gives possible causes.</div><ul class="feature-list"><li>Symptom checker</li><li>Health tips</li><li>Doctor recommendations</li><li>Emergency alerts</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>33. AI Research Paper Summarizer</h3></div><div class="idea-content"><div class="idea-summary">Upload PDFs → AI gives summaries.</div><ul class="feature-list"><li>Handles PDFs</li><li>Summarizes complex texts</li><li>Easy-to-read output</li><li>Useful for students</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>34. Crowdfunding Platform</h3></div><div class="idea-content"><div class="idea-summary">Smart fundraising app with AI suggestions.</div><ul class="feature-list"><li>Campaign creation</li><li>Donation tracking</li><li>AI donor matching</li><li>Secure payments</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>35. Personal AI Fitness Coach</h3></div><div class="idea-content"><div class="idea-summary">Suggests workouts + tracks calories.</div><ul class="feature-list"><li>Workout plans</li><li>Calorie tracking</li><li>AI insights</li><li>Progress history</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>36. Voice-Controlled Smart Home Simulator</h3></div><div class="idea-content"><div class="idea-summary">Simulated house controlled by voice.</div><ul class="feature-list"><li>Control lights/fans</li><li>Voice commands</li><li>Interactive UI</li><li>IoT simulation</li></ul></div></div>
+
+    <div class="idea-box"><div class="idea-title"><h3>37. AI Bug Detector</h3></div><div class="idea-content"><div class="idea-summary">AI detects logic/syntax bugs in code.</div><ul class="feature-list"><li>Finds syntax errors</li><li>Detects logical bugs</li><li>Fix suggestions</li><li>Supports multiple languages</li></ul></div></div>
+
+  </div>
+</body>
+</html>

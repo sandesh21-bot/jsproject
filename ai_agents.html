@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="app.js"></script>
+  <title>AI Agents</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #e6f2ff;
+      display: block;
+    }
+
+    h2 {
+      color: #0059b3;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px;
+      background: #3399ff;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #267fd9;
+    }
+
+    a {
+      display: block;
+      margin-top: 10px;
+      color: #0059b3;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .navbar {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      background: #f5f5f5;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      padding: 20px 24px;
+      width: 220px;
+      min-height: 200px;
+      position: absolute;
+      top: 40px;
+      left: 40px;
+    }
+    .navbar form {
+      margin-bottom: 16px;
+      width: 100%;
+    }
+    .navbar button {
+      width: 100%;
+      background: #007bff;
+      color: #fff;
+      border: none;
+      padding: 10px 0;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.2s;
+    }
+    .navbar button:hover {
+      background: #0056b3;
+    }
+    .ai-container {
+      margin-left: 320px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      overflow-x: hidden;
+    }
+
+    .ai-box {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      display: flex;
+      gap: 24px;
+      max-width: calc(100% - 40px);
+      margin-top: 20px;
+    }
+
+    .ai-box:hover {
+      transform: translateX(10px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    }
+
+    .ai-title {
+      width: 300px;
+      flex-shrink: 0;
+    }
+
+    .ai-content {
+      flex: 1;
+    }
+
+    .ai-box h3 {
+      color: #007bff;
+      margin: 0 0 16px 0;
+      font-size: 1.4rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px 0;
+    }
+
+    .feature-list li {
+      padding-left: 24px;
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .feature-list li:before {
+     
+      color: #007bff;
+      position: absolute;
+      left: 8px;
+      font-size: 1.2em;
+      top: 0;
+    }
+
+    .description {
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 8px;
+      border-left: 4px solid #007bff;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .ai-container {
+        margin-left: 20px;
+        margin-top: 240px;
+      }
+      .navbar {
+        position: fixed;
+        width: calc(100% - 80px);
+      }
+      .ai-box {
+        flex-direction: column;
+      }
+      .ai-title {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body onload="checkSession()" data-requires-auth>
+  <div class="navbar">
+    <form action="home.html" method="get">
+      <button type="submit">Home</button>
+    </form>
+   
+  </div>
+
+  <div class="ai-container">
+    <h2>Free AI Models For Coding</h2>
+
+    <!-- Codeium -->
+    <div class="ai-box">
+      <div class="ai-title">
+        <h3>Codeium</h3>
+        <ul class="feature-list">
+          <li>Supports 70+ languages</li>
+          <li>IDE plugin support</li>
+          <li>Free forever for individuals</li>
+        </ul>
+      </div>
+      <div class="ai-content">
+        <div class="description">
+          Codeium is a free Copilot alternative that integrates into VS Code, JetBrains, Vim, and more.  
+          It provides real-time code completion to speed up coding.  
+          Perfect for personal projects with unlimited usage.  
+        </div>
+        <a href="https://codeium.com" target="_blank"> Visit Codeium</a>
+      </div>
+    </div>
+
+    <!-- Amazon CodeWhisperer -->
+    <div class="ai-box">
+      <div class="ai-title">
+        <h3>Amazon CodeWhisperer</h3>
+        <ul class="feature-list">
+          <li>Unlimited free suggestions</li>
+          <li>Strong AWS integration</li>
+          <li>Supports multiple IDEs</li>
+        </ul>
+      </div>
+      <div class="ai-content">
+        <div class="description">
+          Amazon CodeWhisperer gives unlimited AI-powered suggestions for free.  
+          It’s especially strong for AWS cloud projects like Lambda and DynamoDB.  
+          Works in VS Code, JetBrains, and AWS Cloud9.  
+        </div>
+        <a href="https://aws.amazon.com/codewhisperer/" target="_blank"> Visit CodeWhisperer</a>
+      </div>
+    </div>
+
+    <!-- Tabnine -->
+    <div class="ai-box">
+      <div class="ai-title">
+        <h3>Tabnine</h3>
+        <ul class="feature-list">
+          <li>Free autocomplete</li>
+          <li>Works in many IDEs</li>
+          <li>Paid Pro for teams</li>
+        </ul>
+      </div>
+      <div class="ai-content">
+        <div class="description">
+          Tabnine helps speed up coding with AI autocomplete.  
+          Its free plan covers basic short code completions.  
+          Useful for faster typing and avoiding syntax mistakes.  
+        </div>
+        <a href="https://www.tabnine.com" target="_blank"> Visit Tabnine</a>
+      </div>
+    </div>
+
+    <!-- Blackbox AI -->
+    <div class="ai-box">
+      <div class="ai-title">
+        <h3>Blackbox AI</h3>
+        <ul class="feature-list">
+          <li>Free code search</li>
+          <li>IDE integration available</li>
+          <li>Premium adds autocomplete</li>
+        </ul>
+      </div>
+      <div class="ai-content">
+        <div class="description">
+          Blackbox AI lets you find working code snippets quickly.  
+          It can search across a massive dataset of real code.  
+          The free version is great for copy-and-paste learning.  
+        </div>
+        <a href="https://www.useblackbox.io/" target="_blank"> Visit Blackbox AI</a>
+      </div>
+    </div>
+
+    <!-- StarCoder -->
+    <div class="ai-box">
+      <div class="ai-title">
+        <h3>StarCoder</h3>
+        <ul class="feature-list">
+          <li>80+ programming languages</li>
+          <li>Open-source model</li>
+          <li>Code generation + explanations</li>
+        </ul>
+      </div>
+      <div class="ai-content">
+        <div class="description">
+          StarCoder is an open-source AI model for coding from Hugging Face.  
+          It can generate and explain code in dozens of languages.  
+          Free to use on Hugging Face or run locally.  
+        </div>
+        <a href="https://huggingface.co/bigcode/starcoder" target="_blank"> Visit StarCoder</a>
+      </div>
+    </div>
+
+    <!-- CodeGen -->
+    <div class="ai-box">
+      <div class="ai-title">
+        <h3>CodeGen</h3>
+        <ul class="feature-list">
+          <li>Open-source</li>
+          <li>Good at Python & JS</li>
+          <li>Multi-language support</li>
+        </ul>
+      </div>
+      <div class="ai-content">
+        <div class="description">
+          CodeGen is a free AI model from Salesforce.  
+          It specializes in Python, JavaScript, and other languages.  
+          Useful for academic or open-source coding projects.  
+        </div>
+        <a href="https://github.com/salesforce/CodeGen" target="_blank"> Visit CodeGen</a>
+      </div>
+    </div>
+
+    <!-- PolyCoder -->
+    <div class="ai-box">
+      <div class="ai-title">
+        <h3>PolyCoder</h3>
+        <ul class="feature-list">
+          <li>Trained on C code</li>
+          <li>Runs locally</li>
+          <li>Privacy-friendly</li>
+        </ul>
+      </div>
+      <div class="ai-content">
+        <div class="description">
+          PolyCoder is an AI model focused on the C language.  
+          It can run fully offline for privacy.  
+          Great for C developers who want AI support.  
+        </div>
+        <a href="https://arxiv.org/abs/2202.13169" target="_blank"> Visit PolyCoder</a>
+      </div>
+    </div>
+
+    <!-- GPT4All -->
+    <div class="ai-box">
+      <div class="ai-title">
+        <h3>GPT4All</h3>
+        <ul class="feature-list">
+          <li>Runs locally</li>
+          <li>Open-source</li>
+          <li>Supports Q&A + coding</li>
+        </ul>
+      </div>
+      <div class="ai-content">
+        <div class="description">
+          GPT4All is an open-source ChatGPT alternative.  
+          You can run it on your computer without limits.  
+          Great for private coding assistance.  
+        </div>
+        <a href="https://gpt4all.io/" target="_blank"> Visit GPT4All</a>
+      </div>
+    </div>
+
+    <!-- SantaCoder -->
+    <div class="ai-box">
+      <div class="ai-title">
+        <h3>SantaCoder</h3>
+        <ul class="feature-list">
+          <li>Open-source</li>
+          <li>Small & lightweight</li>
+          <li>Runs on modest hardware</li>
+        </ul>
+      </div>
+      <div class="ai-content">
+        <div class="description">
+          SantaCoder is a smaller open-source coding model.  
+          It is efficient and can run on normal laptops.  
+          Good for generating code in lightweight setups.  
+        </div>
+        <a href="https://huggingface.co/bigcode/santacoder" target="_blank"> Visit SantaCoder</a>
+      </div>
+    </div>
+
+    <!-- Phind -->
+    <div class="ai-box">
+      <div class="ai-title">
+        <h3>Phind</h3>
+        <ul class="feature-list">
+          <li>Free to use</li>
+          <li>Search + AI answers</li>
+          <li>No login needed</li>
+        </ul>
+      </div>
+      <div class="ai-content">
+        <div class="description">
+          Phind is an AI search engine for developers.  
+          It provides code answers with web citations.  
+          Quick and free for coding Q&A.  
+        </div>
+        <a href="https://www.phind.com" target="_blank"> Visit Phind</a>
+      </div>
+    </div>
+
+    <!-- Bito AI -->
+    <div class="ai-box">
+      <div class="ai-title">
+        <h3>Bito AI</h3>
+        <ul class="feature-list">
+          <li>VS Code & JetBrains</li>
+          <li>Explain & refactor code</li>
+          <li>Generate unit tests</li>
+        </ul>
+      </div>
+      <div class="ai-content">
+        <div class="description">
+          Bito AI is a free AI coding assistant plugin.  
+          It can explain, refactor, and generate unit tests.  
+          Designed for professional IDE workflows.  
+        </div>
+        <a href="https://bito.ai" target="_blank"> Visit Bito AI</a>
+      </div>
+    </div>
+
+    <!-- Kodu AI -->
+    <div class="ai-box">
+      <div class="ai-title">
+        <h3>Kodu AI</h3>
+        <ul class="feature-list">
+          <li>Free for VS Code</li>
+          <li>AI pair programming</li>
+          <li>Teaches while coding</li>
+        </ul>
+      </div>
+      <div class="ai-content">
+        <div class="description">
+          Kodu AI is a teaching-oriented coding assistant.  
+          It works as a pair programmer inside VS Code.  
+          Great for learning while building.  
+        </div>
+        <a href="https://kodu.ai" target="_blank"> Visit Kodu AI</a>
+      </div>
+    </div>
+
+    <!-- ChatGPT Free -->
+    <div class="ai-box">
+      <div class="ai-title">
+        <h3>OpenAI ChatGPT (Free Plan)</h3>
+        <ul class="feature-list">
+          <li>GPT-4o-mini model</li>
+          <li>Free forever</li>
+          <li>Great for debugging</li>
+        </ul>
+      </div>
+      <div class="ai-content">
+        <div class="description">
+          ChatGPT free plan can explain and debug code.  
+          It’s great for learning and step-by-step help.  
+          Accessible at no cost online.  
+        </div>
+        <a href="https://chat.openai.com" target="_blank"> Visit ChatGPT</a>
+      </div>
+    </div>
+
+    <!-- DeepSeek Coder -->
+    <div class="ai-box">
+      <div class="ai-title">
+        <h3>DeepSeek Coder</h3>
+        <ul class="feature-list">
+          <li>Open-source</li>
+          <li>High performance</li>
+          <li>Run locally or online</li>
+        </ul>
+      </div>
+      <div class="ai-content">
+        <div class="description">
+          DeepSeek Coder is a powerful open-source model.  
+          It’s optimized for coding and developer workflows.  
+          Available free on Hugging Face and GitHub.  
+        </div>
+        <a href="https://huggingface.co/deepseek-ai" target="_blank"> Visit DeepSeek Coder</a>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
